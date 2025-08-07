@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node replyCatcher.js",
-    "check-replies": "node replyCatcher.js"
+    "check-replies": "node replyCatcher.js",
+    "bot": "node bot.js"
   },
   "keywords": [
     "twitter",
@@ -19,7 +20,9 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "twitter-openapi-typescript": "^1.0.0"
+    "twitter-openapi-typescript": "^0.0.55",
+    "node-telegram-bot-api": "^0.66.0",
+    "dotenv": "^16.4.5"
   },
   "engines": {
     "node": ">=16.0.0"

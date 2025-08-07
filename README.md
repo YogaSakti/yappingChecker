@@ -1,9 +1,10 @@
 # Yapping Checker 🐦
 
-A powerful Twitter reply checker tool that analyzes replies to specific tweets and checks which users from a database have replied. Perfect for tracking engagement and ensuring all your community members have participated in discussions.
+A powerful Twitter reply checker tool that analyzes replies to specific tweets and checks which users from a database have replied. Now includes a **Telegram Bot** for easy interaction checking!
 
 ## Features ✨
 
+- **Telegram Bot Integration**: Check tweet interactions directly from Telegram
 - **Rate Limit Protection**: Built-in rate limiting with exponential backoff and retry logic
 - **Comprehensive Reply Extraction**: Fetches all replies to a specific tweet with pagination support
 - **User Database Matching**: Cross-references replies against a user database
@@ -16,7 +17,8 @@ A powerful Twitter reply checker tool that analyzes replies to specific tweets a
 
 - Node.js 16.0.0 or higher
 - Valid Twitter/X session cookies
-- User database in JSON format
+- User database in JSON format (for database checking mode)
+- Telegram Bot Token (for bot mode)
 
 ## Installation 🚀
 
@@ -71,7 +73,7 @@ Create a `userData.json` file with your user database:
 ]
 ```
 
-### 3. Configure Target Tweet
+### 3. Configure Target Tweet (Script Mode Only)
 
 Edit `replyCatcher.js` and update the `tweetId` variable with your target tweet ID:
 
@@ -79,9 +81,61 @@ Edit `replyCatcher.js` and update the `tweetId` variable with your target tweet 
 const tweetId = 'your_tweet_id_here';
 ```
 
+### 4. Telegram Bot Setup (Bot Mode Only)
+
+1. **Create a Telegram Bot:**
+   - Message [@BotFather](https://t.me/BotFather) on Telegram
+   - Send `/newbot` and follow the instructions
+   - Copy the bot token you receive
+
+2. **Configure the Bot:**
+   - Copy `.env.example` to `.env`
+   - Add your bot token to the `.env` file:
+   ```
+   TELEGRAM_BOT_TOKEN=your_bot_token_here
+   ```
+
 ## Usage 🎯
 
-Run the reply checker:
+### Telegram Bot Mode (Recommended)
+
+Start the Telegram bot:
+
+```bash
+npm run bot
+```
+
+Then interact with your bot on Telegram:
+
+1. Find your bot on Telegram (using the username you set with BotFather)
+2. Send `/start` to begin
+3. Use `/check` followed by a Twitter URL:
+
+```
+/check https://x.com/prastianhd_/status/1953048423076381010
+```
+
+**Example Bot Response:**
+```
+🎉 Your post reached 20 engagement!
+
+📝 Post:
+https://x.com/prastianhd_/status/1953048423076381010
+
+📊 Number of Interactions: 20
+
+👥 Users Interacted:
+1. blue_king_x 👤
+2. mekhimumana 👤
+3. GumiiOx 👤
+4. namdoaldi 👤
+5. Yemiola_eth 👤
+... and more
+```
+
+### Script Mode (Database Checking)
+
+Run the reply checker script:
 
 ```bash
 npm start
@@ -95,6 +149,16 @@ npm run check-replies
 
 ## Output 📊
 
+### Telegram Bot Output
+- **Real-time responses** in Telegram chat
+- **Formatted engagement reports** with user lists
+- **Error handling** with helpful messages
+- **Support for various Twitter URL formats**
+
+### Script Mode Output
+
+### Script Mode Output
+
 The tool generates several outputs:
 
 ### Console Output
@@ -104,13 +168,25 @@ The tool generates several outputs:
 - User matching results
 - Summary statistics
 
-### Generated Files
+### Generated Files (Script Mode)
 
 1. **`reply-checker-results.json`**: Complete analysis results including:
    - Summary statistics
    - Users who have replied
    - Users who haven't replied
    - Timestamps
+
+## Available Commands 🤖
+
+### Telegram Bot Commands
+- `/start` - Welcome message and instructions
+- `/help` - Show available commands and usage
+- `/check [URL]` - Check interactions for a tweet
+
+**Supported URL formats:**
+- `https://twitter.com/user/status/123456`
+- `https://x.com/user/status/123456`
+- `123456` (direct tweet ID)
 
 ## Configuration Options ⚙️
 
@@ -166,21 +242,30 @@ The tool includes sophisticated rate limit handling:
 
 ### Common Issues
 
-1. **Invalid Cookies Error**
+1. **Bot Token Error**
+   - Ensure you've set the `TELEGRAM_BOT_TOKEN` in `.env` file
+   - Get a new token from @BotFather if needed
+
+2. **Invalid Cookies Error**
    - Ensure cookies.json has valid session cookies
    - Cookies may expire - refresh them from your browser
 
-2. **Rate Limiting**
+3. **Rate Limiting**
    - The tool handles this automatically
    - Higher limits may require longer wait times
 
-3. **No Replies Found**
-   - Verify the tweet ID is correct
+4. **No Replies Found**
+   - Verify the tweet ID/URL is correct
    - Ensure the tweet has public replies
 
-4. **User Database Mismatch**
+5. **User Database Mismatch** (Script Mode)
    - Check Twitter usernames are correctly formatted (without @)
    - Ensure userData.json follows the correct structure
+
+6. **Bot Not Responding**
+   - Check if the bot is running (`npm run bot`)
+   - Verify the bot token is correct
+   - Ensure your internet connection is stable
 
 ## Contributing 🤝
 
