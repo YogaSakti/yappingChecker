@@ -1,0 +1,12 @@
+[
+  {
+    "name": "auth_token",
+    "value": "your_auth_token_here",
+    "domain": ".twitter.com"
+  },
+  {
+    "name": "ct0",
+    "value": "your_csrf_token_here", 
+    "domain": ".twitter.com"
+  }
+]

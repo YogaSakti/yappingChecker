@@ -1,0 +1,27 @@
+{
+  "name": "yapping-checker",
+  "version": "1.0.0",
+  "description": "A Twitter reply checker tool that analyzes replies to specific tweets and checks which users from a database have replied",
+  "main": "replyCatcher.js",
+  "type": "module",
+  "scripts": {
+    "start": "node replyCatcher.js",
+    "check-replies": "node replyCatcher.js"
+  },
+  "keywords": [
+    "twitter",
+    "reply",
+    "checker",
+    "social-media",
+    "automation",
+    "twitter-api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "twitter-openapi-typescript": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
