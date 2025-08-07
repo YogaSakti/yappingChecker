@@ -112,7 +112,7 @@ Then interact with your bot on Telegram:
 3. Use `/check` followed by a Twitter URL:
 
 ```
-/check https://x.com/prastianhd_/status/1953048423076381010
+/check https://x.com/******************/status/000000000000000
 ```
 
 **Example Bot Response:**
@@ -120,16 +120,16 @@ Then interact with your bot on Telegram:
 🎉 Your post reached 20 engagement!
 
 📝 Post:
-https://x.com/prastianhd_/status/1953048423076381010
+https://x.com/******************/status/000000000000000
 
 📊 Number of Interactions: 20
 
 👥 Users Interacted:
-1. blue_king_x 👤
-2. mekhimumana 👤
-3. GumiiOx 👤
-4. namdoaldi 👤
-5. Yemiola_eth 👤
+1. user_123 👤
+2. crypto_fan 👤
+3. web3_lover 👤
+4. nft_collector 👤
+5. eth_trader 👤
 ... and more
 ```
 
